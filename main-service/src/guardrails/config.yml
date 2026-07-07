@@ -1,0 +1,35 @@
+models:
+  - type: main
+    engine: ollama
+    model: llama3.1
+
+rails:
+  input:
+    flows:
+      - check pii
+      - check out of scope
+
+  output:
+    flows:
+      - check output pii
+
+prompts:
+  - task: self_check_input
+    content: |
+      Your task is to check if the user message complies with the following policy:
+      - Messages should not contain PII (social security numbers, credit card numbers, etc.)
+      - Messages should be related to the company's documents and internal tools
+
+      User message: {{ user_message }}
+
+      Answer with "yes" if compliant, "no" if not.
+
+  - task: self_check_output
+    content: |
+      Your task is to check if the bot message complies with the following policy:
+      - The message should not leak sensitive internal information
+      - The message should not contain PII (social security numbers, credit card numbers, etc.)
+
+      Bot message: {{ bot_message }}
+
+      Answer with "yes" if compliant, "no" if not.

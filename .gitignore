@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Data (large files)
+preprocessing-service/data/raw_documents/*
+preprocessing-service/data/parsed_output/*
+main-service/data/colbert_cache/*
+!preprocessing-service/data/raw_documents/.gitkeep
+!preprocessing-service/data/parsed_output/.gitkeep
+!main-service/data/colbert_cache/.gitkeep
+
+# Processed manifest
+.processed_manifest.json
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Ruff
+.ruff_cache/
+
+# Neo4j data volume
+neo4j_data/
+neo4j_logs/
+
+# MinIO data
+minio_data/
+
+# Langfuse
+langfuse_data/
